@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromptShelf Manager</title>
+<link rel="icon" href="../icons/icon48.png">
+<link rel="stylesheet" href="manager.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><img src="../icons/icon48.png" alt="" width="26" height="26"><span>PromptShelf</span></div>
+  <nav class="nav">
+    <button data-view="library" class="navbtn active" type="button">Library</button>
+    <button data-view="folders" class="navbtn" type="button">Folders</button>
+    <button data-view="backup" class="navbtn" type="button">Backup</button>
+    <button data-view="settings" class="navbtn" type="button">Plan &amp; settings</button>
+  </nav>
+  <div class="side-folders">
+    <div class="side-label">Folders</div>
+    <div id="sideFolders"></div>
+  </div>
+  <div class="side-foot">
+    <div id="sideUsage" class="muted"></div>
+    <div class="muted">100% local · Wild Canary, LLC</div>
+  </div>
+</aside>
+<main class="main">
+  <section id="view-library" class="view">
+    <div class="toolbar">
+      <input id="search" class="input search" type="search" placeholder="Search chats, prompts, tags, folders…">
+      <div class="seg">
+        <button class="segbtn active" data-kind="all" type="button">All</button>
+        <button class="segbtn" data-kind="prompts" type="button">Prompts</button>
+        <button class="segbtn" data-kind="chats" type="button">Chats</button>
+        <button class="segbtn" data-kind="favorites" type="button">★ Favorites</button>
+      </div>
+      <button id="newPrompt" class="btn primary" type="button">＋ New prompt</button>
+    </div>
+    <div id="filterNote" class="muted"></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="view-folders" class="view" hidden>
+    <h1>Folders</h1>
+    <form id="folderForm" class="inline-form">
+      <input id="folderName" class="input" type="text" placeholder="New folder name" maxlength="80">
+      <div id="folderColors" class="colors"></div>
+      <button class="btn primary" type="submit">Create folder</button>
+    </form>
+    <div id="folderList" class="folder-list"></div>
+  </section>
+
+  <section id="view-backup" class="view" hidden>
+    <h1>Backup &amp; restore</h1>
+    <p>Your data lives only in this browser. Export a JSON backup any time so you always own it.</p>
+    <div class="panel">
+      <h2>Export</h2>
+      <p class="muted">Downloads a JSON file with your folders, saved chats and prompts. Your license key is not included.</p>
+      <button id="exportBtn" class="btn primary" type="button">Export JSON backup</button>
+    </div>
+    <div class="panel">
+      <h2>Import</h2>
+      <p class="muted">Merge adds new items and skips duplicates. Replace swaps your library for the backup.</p>
+      <input id="importFile" type="file" accept="application/json,.json">
+      <div class="row">
+        <label><input type="radio" name="importMode" value="merge" checked> Merge</label>
+        <label><input type="radio" name="importMode" value="replace"> Replace</label>
+        <button id="importBtn" class="btn" type="button">Import</button>
+      </div>
+      <div id="importMsg" class="muted"></div>
+    </div>
+  </section>
+
+  <section id="view-settings" class="view" hidden>
+    <h1>Plan &amp; settings</h1>
+    <div class="panel">
+      <h2 id="planTitle">Free plan</h2>
+      <p id="planDetail" class="muted"></p>
+      <p id="planMonthlyTerms" class="monthly-terms"></p>
+      <p id="planTerms" class="muted terms"></p>
+      <div id="upgradeBox">
+        <div class="row" id="checkoutLinks"></div>
+        <label for="licenseInput">Already purchased? Paste your license key</label>
+        <textarea id="licenseInput" class="input" rows="3" placeholder="WC1.…"></textarea>
+        <div class="row">
+          <button id="activateBtn" class="btn primary" type="button">Activate</button>
+          <a id="claimLink" class="btn" target="_blank" rel="noopener noreferrer" hidden>Get my key</a>
+        </div>
+      </div>
+      <div id="proBox" hidden><button id="removeLicense" class="btn" type="button">Remove license from this browser</button></div>
+      <div id="licenseMsg" class="muted"></div>
+    </div>
+    <div class="panel">
+      <h2>On-page button</h2>
+      <label><input id="drawerToggle" type="checkbox"> Show the PromptShelf side button on ChatGPT, Claude and Grok</label>
+    </div>
+    <div class="panel">
+      <h2>Keyboard shortcut</h2>
+      <p class="muted">Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> on Mac) to search. If another extension uses it, change it at <code>chrome://extensions/shortcuts</code>.</p>
+    </div>
+    <div class="panel danger-zone">
+      <h2>Delete all data</h2>
+      <button id="wipeBtn" class="btn danger" type="button">Delete all folders, chats and prompts</button>
+    </div>
+    <p class="muted">PromptShelf by Wild Canary, LLC · Support: <a href="mailto:Wild_Canary@anoutsideronthehorizon.com">Wild_Canary@anoutsideronthehorizon.com</a></p>
+  </section>
+</main>
+
+<div id="overlay" class="overlay" hidden></div>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="manager.js"></script>
+</body>
+</html>

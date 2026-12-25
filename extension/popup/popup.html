@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PromptShelf</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="head">
+  <div class="brand"><span class="logo">▮</span>PromptShelf</div>
+  <span id="plan" class="plan"></span>
+  <button id="openManager" class="icon" title="Open full manager" type="button">⤢</button>
+</header>
+<button id="saveChat" class="save" type="button">＋ Save this chat</button>
+<div id="saveForm" class="saveform" hidden>
+  <input id="chatTitle" class="input" type="text" placeholder="Chat title" maxlength="300">
+  <div class="row">
+    <select id="chatFolder" class="input"></select>
+    <button id="confirmSave" class="btn primary" type="button">Save</button>
+    <button id="cancelSave" class="btn" type="button">✕</button>
+  </div>
+  <div id="saveMsg" class="muted"></div>
+</div>
+<input id="search" class="input search" type="search" placeholder="Search chats, prompts, tags…  (Ctrl+Shift+P)" aria-label="Search">
+<div class="tabs" role="tablist">
+  <button class="tab active" data-view="all" type="button">All</button>
+  <button class="tab" data-view="chats" type="button">Chats</button>
+  <button class="tab" data-view="prompts" type="button">Prompts</button>
+  <button class="tab" data-view="folders" type="button">Folders</button>
+</div>
+<div id="chips" class="chips"></div>
+<main id="list" class="list"></main>
+<footer class="foot">
+  <span id="usage" class="muted"></span>
+  <button id="upgrade" class="link" type="button">Upgrade</button>
+</footer>
+<div id="overlay" class="overlay" hidden></div>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>
